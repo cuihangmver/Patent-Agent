@@ -1,0 +1,42 @@
+{
+  "name": "patent-agent",
+  "version": "1.0.0",
+  "description": "A repo-local agent plugin for drafting and reviewing Chinese invention patent materials.",
+  "author": {
+    "name": "Local Workspace",
+    "email": "local@example.com",
+    "url": "https://example.com/local-workspace"
+  },
+  "homepage": "https://example.com/patent-agent",
+  "repository": "https://example.com/patent-agent-repo",
+  "license": "Proprietary",
+  "keywords": [
+    "patent",
+    "cn-patent",
+    "claims",
+    "drafting",
+    "agent"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Patent Agent",
+    "shortDescription": "Draft Chinese patent packages from structured technical briefs.",
+    "longDescription": "Specialized agent workflow for Chinese invention patents, including intake normalization, full draft generation, claims tightening, and figure planning.",
+    "developerName": "Local Workspace",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://example.com/patent-agent",
+    "privacyPolicyURL": "https://example.com/privacy",
+    "termsOfServiceURL": "https://example.com/terms",
+    "defaultPrompt": [
+      "Use Patent Agent to structure my invention disclosure.",
+      "Draft a CN patent package from this technical brief.",
+      "Review and tighten my patent claims."
+    ],
+    "brandColor": "#8D5A2B"
+  }
+}

@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<!-- saved from url=(0137)file:///C:/Users/DELL/Desktop/%E4%B8%93%E5%88%A9agent/%E4%B8%93%E5%88%A9Agent%E6%A8%A1%E6%9D%BF%E6%A1%88%E4%BE%8B/patent_intake_form.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>专利交底填写页</title>
+  <style>
+    :root {
+      --bg: #f6f2ea;
+      --card: #fffdf9;
+      --ink: #1f1d1a;
+      --muted: #6d6358;
+      --line: #d8cec1;
+      --accent: #8d5a2b;
+      --danger: #b42318;
+      --danger-bg: #fff1ef;
+      --ok: #146c43;
+      --ok-bg: #edfdf3;
+      --shadow: 0 12px 28px rgba(47, 36, 24, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(198, 167, 132, 0.16) 0, rgba(198, 167, 132, 0.16) 18%, transparent 19%) 0 0 / 28px 28px,
+        linear-gradient(180deg, #fbf7f1 0%, var(--bg) 100%);
+    }
+
+    .page {
+      width: min(1240px, calc(100% - 32px));
+      margin: 24px auto 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-panel {
+      padding: 22px;
+    }
+
+    .preview-panel {
+      position: sticky;
+      top: 20px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .hero {
+      margin-bottom: 18px;
+      padding: 22px;
+      background:
+        linear-gradient(135deg, rgba(141, 90, 43, 0.12), rgba(141, 90, 43, 0.02)),
+        var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .required-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .required-star {
+      color: var(--danger);
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 16px;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 16px;
+      font: inherit;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(47, 36, 24, 0.08);
+      border-color: #cbbca9;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.secondary {
+      background: #f7f2ea;
+    }
+
+    .status {
+      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.7;
+      display: none;
+    }
+
+    .status.error {
+      display: block;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid #f4c7c2;
+    }
+
+    .status.success {
+      display: block;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid #b7ebc7;
+    }
+
+    .section {
+      padding: 18px 0;
+      border-top: 1px solid #efe6d9;
+    }
+
+    .section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .section p {
+      margin-top: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 18px;
+      margin-top: 16px;
+    }
+
+    .grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #d7ccbd;
+      border-radius: 12px;
+      background: #fff;
+      padding: 11px 12px;
+      font: inherit;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(141, 90, 43, 0.12);
+    }
+
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+    }
+
+    .field.invalid input[type="text"],
+    .field.invalid select,
+    .field.invalid textarea {
+      border-color: var(--danger);
+      background: #fff9f8;
+    }
+
+    .error-text {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--danger);
+      line-height: 1.5;
+    }
+
+    .checkbox-group {
+      display: grid;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid #d7ccbd;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .checkbox-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .preview-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid #efe6d9;
+      background: #fcf8f1;
+    }
+
+    .preview-meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .preview-body {
+      padding: 18px 20px 24px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      max-height: 80vh;
+      overflow: auto;
+      background: #fff;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 980px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page {
+        width: min(100% - 20px, 1240px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section>
+      <div class="hero">
+        <h1>专利交底填写页</h1>
+        <p>在这个页面里直接填写专利信息，系统会自动生成标准的 <code>patent_intake_filled.md</code> 内容。必填项带有红色星号，保存时如果为空会给出提示。</p>
+        <div class="required-note">红色 <span class="required-star">*</span> 为建议必填项。页面会自动保存草稿到浏览器本地存储，避免中途丢内容。</div>
+      </div>
+
+      <div class="panel form-panel">
+        <div class="toolbar">
+          <button type="button" class="primary" id="saveBtn">保存到本地 Markdown</button>
+          <button type="button" class="secondary" id="copyBtn">复制 Markdown</button>
+          <button type="button" class="secondary" id="downloadBtn">另存为副本</button>
+          <button type="button" class="secondary" id="resetBtn">清空当前表单</button>
+        </div>
+
+        <div id="statusBox" class="status success">已成功保存到本地 Markdown 文件。</div>
+
+        <form id="patentForm" novalidate="">
+          <section class="section">
+            <h2>1. 基本信息</h2>
+            <p>先确定标题、类型和目标保护客体。</p>
+            <div class="grid">
+              <div class="field" data-required="true" data-label="专利标题">
+                <label for="title">专利标题<span class="required-star">*</span></label>
+                <input id="title" name="title" type="text" placeholder="例如：一种高精度激光轮廓仪与机械臂手眼标定方法">
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="专利类型">
+                <label for="patentType">专利类型</label>
+                <select id="patentType" name="patentType">
+                  <option value="">请选择</option>
+                  <option value="发明专利">发明专利</option>
+                  <option value="实用新型">实用新型</option>
+                  <option value="其他">其他</option>
+                </select>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="目标法域">
+                <label for="jurisdiction">目标法域</label>
+                <select id="jurisdiction" name="jurisdiction">
+                  <option value="">请选择</option>
+                  <option value="中国大陆">中国大陆</option>
+                  <option value="其他">其他</option>
+                </select>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="期望保护客体">
+                <label for="protectionType">期望保护客体</label>
+                <select id="protectionType" name="protectionType">
+                  <option value="">请选择</option>
+                  <option value="系统">系统</option>
+                  <option value="方法">方法</option>
+                  <option value="装置">装置</option>
+                  <option value="设备">设备</option>
+                  <option value="存储介质">存储介质</option>
+                  <option value="不确定，让 agent 判断">不确定，让 agent 判断</option>
+                </select>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>2. 技术背景</h2>
+            <p>这里重点交代现有技术是什么、问题在哪里、为什么值得申请。</p>
+            <div class="grid">
+              <div class="field" data-label="所属技术领域">
+                <label for="techField">所属技术领域</label>
+                <input id="techField" name="techField" type="text" placeholder="例如：工业机器人、机器视觉、智能控制">
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-required="true" data-label="应用行业/应用场景">
+                <label for="scenario">应用行业/应用场景<span class="required-star">*</span></label>
+                <input id="scenario" name="scenario" type="text" placeholder="例如：工厂检测、物流分拣、医疗设备校准">
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="现有技术方案是什么">
+                <label for="existingSolution">现有技术方案是什么</label>
+                <textarea id="existingSolution" name="existingSolution" placeholder="描述当前行业常见方案"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-required="true" data-label="现有技术的主要缺陷">
+                <label for="existingProblem">现有技术的主要缺陷<span class="required-star">*</span></label>
+                <textarea id="existingProblem" name="existingProblem" placeholder="说明现有技术的不足、误差来源、成本、效率问题等"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="为什么现有方案不够好" style="grid-column: 1 / -1;">
+                <label for="whyNotGood">为什么现有方案不够好</label>
+                <textarea id="whyNotGood" name="whyNotGood" placeholder="补充现有方案在具体场景里的限制"></textarea>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>3. 核心创新</h2>
+            <p>至少把最关键的创新点写清楚，后续权利要求会围绕这里展开。</p>
+            <div class="grid">
+              <div class="field" data-required="true" data-label="核心创新点1">
+                <label for="innovation1">核心创新点1<span class="required-star">*</span></label>
+                <textarea id="innovation1" name="innovation1" placeholder="最核心的创新点"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="核心创新点2">
+                <label for="innovation2">核心创新点2</label>
+                <textarea id="innovation2" name="innovation2" placeholder="可选，补充第二保护点"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="核心创新点3">
+                <label for="innovation3">核心创新点3</label>
+                <textarea id="innovation3" name="innovation3" placeholder="可选，补充第三保护点"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="与现有方案相比最大的差异">
+                <label for="biggestDiff">与现有方案相比最大的差异</label>
+                <textarea id="biggestDiff" name="biggestDiff"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="最想保护的点是什么" style="grid-column: 1 / -1;">
+                <label for="protectPoint">最想保护的点是什么</label>
+                <textarea id="protectPoint" name="protectPoint" placeholder="例如：某个关键模块、某个约束模型、某个控制流程"></textarea>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>4. 技术方案</h2>
+            <p>这部分会直接影响正式专利草稿质量，尽量写具体。</p>
+            <div class="grid">
+              <div class="field" data-required="true" data-label="整体方案/基本思路" style="grid-column: 1 / -1;">
+                <label for="overallPlan">整体方案/基本思路<span class="required-star">*</span></label>
+                <textarea id="overallPlan" name="overallPlan" placeholder="说明整体技术方案如何运行、如何解决问题"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="系统由哪些模块组成">
+                <label for="modules">系统由哪些模块组成</label>
+                <textarea id="modules" name="modules"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="每个模块分别做什么">
+                <label for="moduleFunctions">每个模块分别做什么</label>
+                <textarea id="moduleFunctions" name="moduleFunctions"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-required="true" data-label="核心流程步骤">
+                <label for="flowSteps">核心流程步骤<span class="required-star">*</span></label>
+                <textarea id="flowSteps" name="flowSteps" placeholder="建议按 S1、S2、S3... 写"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="关键参数、公式、约束关系、判定条件">
+                <label for="equations">关键参数、公式、约束关系、判定条件</label>
+                <textarea id="equations" name="equations" placeholder="如果有公式、误差模型、坐标关系，尽量写"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="输入是什么">
+                <label for="inputData">输入是什么</label>
+                <textarea id="inputData" name="inputData"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="输出是什么">
+                <label for="outputData">输出是什么</label>
+                <textarea id="outputData" name="outputData"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="中间状态或中间结果是什么" style="grid-column: 1 / -1;">
+                <label for="intermediateState">中间状态或中间结果是什么</label>
+                <textarea id="intermediateState" name="intermediateState"></textarea>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>5. 实施细节</h2>
+            <p>写清楚硬件、软件、模型、边界条件，会显著提升专利支撑力度。</p>
+            <div class="grid">
+              <div class="field" data-label="关键硬件/软件/传感器/执行器">
+                <label for="hardware">关键硬件/软件/传感器/执行器</label>
+                <textarea id="hardware" name="hardware"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否有坐标系、标定关系、控制关系">
+                <label for="coordinateRelation">是否有坐标系、标定关系、控制关系</label>
+                <textarea id="coordinateRelation" name="coordinateRelation"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否有优化目标、误差函数、损失函数、评分函数">
+                <label for="lossFunction">是否有优化目标、误差函数、损失函数、评分函数</label>
+                <textarea id="lossFunction" name="lossFunction"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否有模型、算法或规则">
+                <label for="algorithm">是否有模型、算法或规则</label>
+                <textarea id="algorithm" name="algorithm"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否有边界条件、安全约束、异常处理">
+                <label for="constraints">是否有边界条件、安全约束、异常处理</label>
+                <textarea id="constraints" name="constraints"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否有替代实现方案">
+                <label for="alternatives">是否有替代实现方案</label>
+                <textarea id="alternatives" name="alternatives"></textarea>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>6. 效果与优势</h2>
+            <p>这里建议写“解决什么技术问题、怎么优于现有方案、效果如何”。</p>
+            <div class="grid">
+              <div class="field" data-required="true" data-label="解决了什么技术问题">
+                <label for="technicalProblem">解决了什么技术问题<span class="required-star">*</span></label>
+                <textarea id="technicalProblem" name="technicalProblem"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-required="true" data-label="带来了哪些技术效果">
+                <label for="technicalEffects">带来了哪些技术效果<span class="required-star">*</span></label>
+                <textarea id="technicalEffects" name="technicalEffects"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="相比现有方案提升在哪里">
+                <label for="improvement">相比现有方案提升在哪里</label>
+                <textarea id="improvement" name="improvement"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="降低了什么成本/误差/时延/人工参与">
+                <label for="costReduction">降低了什么成本/误差/时延/人工参与</label>
+                <textarea id="costReduction" name="costReduction"></textarea>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>7. 实施例</h2>
+            <p>至少写一个具体实施例，场景越真实越好。</p>
+            <div class="grid">
+              <div class="field" data-label="实施例1">
+                <label for="example1">实施例1</label>
+                <textarea id="example1" name="example1" placeholder="建议填写具体场景和执行过程"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="实施例2">
+                <label for="example2">实施例2</label>
+                <textarea id="example2" name="example2"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="实施例3" style="grid-column: 1 / -1;">
+                <label for="example3">实施例3</label>
+                <textarea id="example3" name="example3"></textarea>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>8. 附图信息</h2>
+            <p>如果没有想法，也可以让 agent 自动规划。</p>
+            <div class="grid">
+              <div class="field" data-label="你认为需要哪些图">
+                <label for="neededFigures">你认为需要哪些图</label>
+                <textarea id="neededFigures" name="neededFigures"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="如果没有想法，可让 agent 自动规划">
+                <label for="autoFigure">如果没有想法，可让 agent 自动规划</label>
+                <textarea id="autoFigure" name="autoFigure"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否需要流程图">
+                <label for="needFlowChart">是否需要流程图</label>
+                <select id="needFlowChart" name="needFlowChart">
+                  <option value="">请选择</option>
+                  <option value="是">是</option>
+                  <option value="否">否</option>
+                  <option value="让 agent 判断">让 agent 判断</option>
+                </select>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否需要系统框图">
+                <label for="needSystemChart">是否需要系统框图</label>
+                <select id="needSystemChart" name="needSystemChart">
+                  <option value="">请选择</option>
+                  <option value="是">是</option>
+                  <option value="否">否</option>
+                  <option value="让 agent 判断">让 agent 判断</option>
+                </select>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否需要时序图">
+                <label for="needSequenceChart">是否需要时序图</label>
+                <select id="needSequenceChart" name="needSequenceChart">
+                  <option value="">请选择</option>
+                  <option value="是">是</option>
+                  <option value="否">否</option>
+                  <option value="让 agent 判断">让 agent 判断</option>
+                </select>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="是否需要结构图/坐标关系图/误差模型图">
+                <label for="needStructureChart">是否需要结构图/坐标关系图/误差模型图</label>
+                <select id="needStructureChart" name="needStructureChart">
+                  <option value="">请选择</option>
+                  <option value="是">是</option>
+                  <option value="否">否</option>
+                  <option value="让 agent 判断">让 agent 判断</option>
+                </select>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>9. 风险与限制</h2>
+            <div class="grid single">
+              <div class="field" data-label="有没有不能公开的细节">
+                <label for="secretPart">有没有不能公开的细节</label>
+                <textarea id="secretPart" name="secretPart"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="有没有容易被绕开的点">
+                <label for="easyBypass">有没有容易被绕开的点</label>
+                <textarea id="easyBypass" name="easyBypass"></textarea>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="有没有暂时没有实测数据但必须写入的内容">
+                <label for="noDataYet">有没有暂时没有实测数据但必须写入的内容</label>
+                <textarea id="noDataYet" name="noDataYet"></textarea>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>10. 输出要求</h2>
+            <p>可以多选，方便后续直接交给 agent 执行。</p>
+            <div class="grid">
+              <div class="field" data-label="希望输出内容">
+                <label>希望输出内容</label>
+                <div class="checkbox-group">
+                  <label class="checkbox-option"><input type="checkbox" name="outputContent" value="说明书">说明书</label>
+                  <label class="checkbox-option"><input type="checkbox" name="outputContent" value="权利要求书">权利要求书</label>
+                  <label class="checkbox-option"><input type="checkbox" name="outputContent" value="摘要">摘要</label>
+                  <label class="checkbox-option"><input type="checkbox" name="outputContent" value="附图说明">附图说明</label>
+                  <label class="checkbox-option"><input type="checkbox" name="outputContent" value="审稿意见">审稿意见</label>
+                  <label class="checkbox-option"><input type="checkbox" name="outputContent" value="对比现有技术差异分析">对比现有技术差异分析</label>
+                </div>
+                <div class="error-text"></div>
+              </div>
+
+              <div class="field" data-label="希望输出风格">
+                <label for="outputStyle">希望输出风格</label>
+                <select id="outputStyle" name="outputStyle">
+                  <option value="">请选择</option>
+                  <option value="正式申请文本">正式申请文本</option>
+                  <option value="技术交底书">技术交底书</option>
+                  <option value="先草稿后正式稿">先草稿后正式稿</option>
+                </select>
+                <div class="error-text"></div>
+              </div>
+            </div>
+          </section>
+        </form>
+
+        <div class="footer-note">
+          保存逻辑说明：优先尝试通过浏览器文件保存接口直接写回本地 <code>patent_intake_filled.md</code>；如果当前浏览器不支持，就自动下载为同名 Markdown 文件。
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel preview-panel">
+      <div class="preview-header">
+        <h3>Markdown 预览</h3>
+        <div class="preview-meta" id="previewMeta">必填项已完成，可以直接保存。</div>
+      </div>
+      <div class="preview-body" id="previewPane"># 专利交底输入模板
+
+请尽量按下面字段填写。不会的字段可以先留空，但建议至少填完 `标题`、`技术问题`、`核心创新点`、`基本思路/方案`、`实施场景`。
+
+## 1. 基本信息
+
+- 专利标题：一种基于多模态agent的汽车仪表测试系统与方法
+- 专利类型：发明专利
+  - 发明专利
+  - 实用新型
+  - 其他
+- 目标法域：中国大陆
+  - 中国大陆
+  - 其他
+- 期望保护客体：方法
+  - 系统
+  - 方法
+  - 装置
+  - 设备
+  - 存储介质
+  - 不确定，让 agent 判断
+
+## 2. 技术背景
+
+- 所属技术领域：机器视觉、AI、视觉语言大模型
+- 应用行业/应用场景：汽车仪表显示功能进行检测、测试
+- 现有技术方案是什么：1. 传统图像处理，将模板图像与实拍图像进行像素比对；
+2. 用深度学习处理图像，检测模板图像与实际图像的差别；
+- 现有技术的主要缺陷：1. 不同种类的仪表，需要编写定制的算法进行识别，开发效率低，增加人工成本；
+2. 泛化性差，算法不可通用，受外界干扰大，检测准确率低；
+3. 对相机成像质量要求高，成本提升；
+- 为什么现有方案不够好：1. 需要对多种车型的仪表进行功能检测、功能测试，需要开发多种检测算法，工作量大；
+2. 需要搭建高精密的相机及成像装置，成本高；
+3. 对开发工程师算法能力要求更高，成本高；
+4. 算法泛化性差，不易推广；
+
+## 3. 核心创新
+
+- 核心创新点1：使用多模态大模型对待测试仪表进行分析比对，构建好之后，无需重复开发，增加检测泛化性
+- 核心创新点2：构建检测agent，包含了专用图像对比的mcp、skill等
+- 核心创新点3：构建rag汽车仪表知识库，随着检测汽车仪表越来越多，该越聪明
+- 与现有方案相比最大的差异：1. 检测模型泛化性强
+2. 成本低，一次开发多次应用；
+3.
+- 最想保护的点是什么：你给出点保护的建议
+
+## 4. 技术方案
+
+- 整体方案/基本思路：1. 将模板图像与待检测图像送入agent；
+2. agent调用检测skill流程，通过图像处理算法将两张图象左右拼接在一起；
+3. 调用实例分割mcp，将图像中所有图标进行分割并进行配对；
+4. 配好对的图标送入多模态大模型进行分析，大模型受限调用rag知识库进行图标识别，再用大模型进行分析比对，给出相似度分数；
+5. 最终将结构标记在图像上并输出；
+- 系统由哪些模块组成：
+- 每个模块分别做什么：
+- 核心流程步骤：1. 将模板图像与待检测图像送入agent；
+2. agent调用检测skill流程，通过图像处理算法将两张图象左右拼接在一起；
+3. 调用实例分割mcp，将图像中所有图标进行分割并进行配对；
+4. 配好对的图标送入多模态大模型进行分析，大模型受限调用rag知识库进行图标识别，再用大模型进行分析比对，给出相似度分数；
+5. 最终将结构标记在图像上并输出；
+- 关键参数、公式、约束关系、判定条件：
+- 输入是什么：输入是仪表模板图和待测试拍摄的图像
+- 输出是什么：1. 两张拼接好的图像，并标记了差异过大的图标；
+2. 分析结果
+- 中间状态或中间结果是什么：
+
+## 5. 实施细节
+
+- 关键硬件/软件/传感器/执行器：
+- 是否有坐标系、标定关系、控制关系：
+- 是否有优化目标、误差函数、损失函数、评分函数：
+- 是否有模型、算法或规则：
+- 是否有边界条件、安全约束、异常处理：
+- 是否有替代实现方案：
+
+## 6. 效果与优势
+
+- 解决了什么技术问题：识别模型泛化能力差
+成本高
+精度低
+- 带来了哪些技术效果：多模态大模型
+agent
+mcp
+skill
+rag
+- 相比现有方案提升在哪里：
+- 降低了什么成本/误差/时延/人工参与：
+
+## 7. 实施例
+
+- 实施例1：仪表程序开发完成后需要进行功能测试
+- 实施例2：仪表生产车间进行仪表图标显示检测
+- 实施例3：
+
+## 8. 附图信息
+
+- 你认为需要哪些图：
+- 如果没有想法，可让 agent 自动规划：
+- 是否需要流程图：是
+- 是否需要系统框图：是
+- 是否需要时序图：
+- 是否需要结构图/坐标关系图/误差模型图：
+
+## 9. 风险与限制
+
+- 有没有不能公开的细节：
+- 有没有容易被绕开的点：
+- 有没有暂时没有实测数据但必须写入的内容：
+
+## 10. 输出要求
+
+- 希望输出内容：
+  - 说明书
+  - 权利要求书
+  - 摘要
+  - 附图说明
+  - 审稿意见
+  - 对比现有技术差异分析
+- 希望输出风格：先草稿后正式稿</div>
+    </aside>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "patent-intake-form-v1";
+    const DEFAULT_FILENAME = "patent_intake_filled.md";
+    const form = document.getElementById("patentForm");
+    const previewPane = document.getElementById("previewPane");
+    const previewMeta = document.getElementById("previewMeta");
+    const statusBox = document.getElementById("statusBox");
+
+    const requiredFields = [
+      "title",
+      "scenario",
+      "existingProblem",
+      "innovation1",
+      "overallPlan",
+      "flowSteps",
+      "technicalProblem",
+      "technicalEffects"
+    ];
+
+    const allFieldIds = [
+      "title",
+      "patentType",
+      "jurisdiction",
+      "protectionType",
+      "techField",
+      "scenario",
+      "existingSolution",
+      "existingProblem",
+      "whyNotGood",
+      "innovation1",
+      "innovation2",
+      "innovation3",
+      "biggestDiff",
+      "protectPoint",
+      "overallPlan",
+      "modules",
+      "moduleFunctions",
+      "flowSteps",
+      "equations",
+      "inputData",
+      "outputData",
+      "intermediateState",
+      "hardware",
+      "coordinateRelation",
+      "lossFunction",
+      "algorithm",
+      "constraints",
+      "alternatives",
+      "technicalProblem",
+      "technicalEffects",
+      "improvement",
+      "costReduction",
+      "example1",
+      "example2",
+      "example3",
+      "neededFigures",
+      "autoFigure",
+      "needFlowChart",
+      "needSystemChart",
+      "needSequenceChart",
+      "needStructureChart",
+      "secretPart",
+      "easyBypass",
+      "noDataYet",
+      "outputStyle"
+    ];
+
+    function getFieldValue(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    }
+
+    function getCheckedValues(name) {
+      return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map((el) => el.value);
+    }
+
+    function setFieldValue(id, value) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.value = value || "";
+      }
+    }
+
+    function saveDraftToStorage() {
+      const data = {};
+      allFieldIds.forEach((id) => {
+        data[id] = getFieldValue(id);
+      });
+      data.outputContent = getCheckedValues("outputContent");
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function loadDraftFromStorage() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const data = JSON.parse(raw);
+        allFieldIds.forEach((id) => setFieldValue(id, data[id] || ""));
+        if (Array.isArray(data.outputContent)) {
+          document.querySelectorAll('input[name="outputContent"]').forEach((el) => {
+            el.checked = data.outputContent.includes(el.value);
+          });
+        }
+      } catch (error) {
+        console.warn("Failed to load local draft:", error);
+      }
+    }
+
+    function fieldContainer(id) {
+      const el = document.getElementById(id);
+      return el ? el.closest(".field") : null;
+    }
+
+    function setFieldError(id, message) {
+      const container = fieldContainer(id);
+      if (!container) return;
+      const errorBox = container.querySelector(".error-text");
+      if (message) {
+        container.classList.add("invalid");
+        errorBox.textContent = message;
+      } else {
+        container.classList.remove("invalid");
+        errorBox.textContent = "";
+      }
+    }
+
+    function validateForm(showInline = true) {
+      const missingLabels = [];
+      requiredFields.forEach((id) => {
+        const value = getFieldValue(id);
+        const container = fieldContainer(id);
+        const label = container ? container.dataset.label : id;
+        if (!value) {
+          missingLabels.push(label);
+          if (showInline) {
+            setFieldError(id, "该必填项不能为空，请先填写。");
+          }
+        } else if (showInline) {
+          setFieldError(id, "");
+        }
+      });
+      return missingLabels;
+    }
+
+    function bulletLine(label, value) {
+      return `- ${label}：${value || ""}`;
+    }
+
+    function subBulletLines(values) {
+      if (!values.length) return "  - ";
+      return values.map((item) => `  - ${item}`).join("\n");
+    }
+
+    function buildMarkdown() {
+      const outputContent = getCheckedValues("outputContent");
+      return [
+        "# 专利交底输入模板",
+        "",
+        "请尽量按下面字段填写。不会的字段可以先留空，但建议至少填完 `标题`、`技术问题`、`核心创新点`、`基本思路/方案`、`实施场景`。",
+        "",
+        "## 1. 基本信息",
+        "",
+        bulletLine("专利标题", getFieldValue("title")),
+        bulletLine("专利类型", getFieldValue("patentType")),
+        "  - 发明专利",
+        "  - 实用新型",
+        "  - 其他",
+        bulletLine("目标法域", getFieldValue("jurisdiction")),
+        "  - 中国大陆",
+        "  - 其他",
+        bulletLine("期望保护客体", getFieldValue("protectionType")),
+        "  - 系统",
+        "  - 方法",
+        "  - 装置",
+        "  - 设备",
+        "  - 存储介质",
+        "  - 不确定，让 agent 判断",
+        "",
+        "## 2. 技术背景",
+        "",
+        bulletLine("所属技术领域", getFieldValue("techField")),
+        bulletLine("应用行业/应用场景", getFieldValue("scenario")),
+        bulletLine("现有技术方案是什么", getFieldValue("existingSolution")),
+        bulletLine("现有技术的主要缺陷", getFieldValue("existingProblem")),
+        bulletLine("为什么现有方案不够好", getFieldValue("whyNotGood")),
+        "",
+        "## 3. 核心创新",
+        "",
+        bulletLine("核心创新点1", getFieldValue("innovation1")),
+        bulletLine("核心创新点2", getFieldValue("innovation2")),
+        bulletLine("核心创新点3", getFieldValue("innovation3")),
+        bulletLine("与现有方案相比最大的差异", getFieldValue("biggestDiff")),
+        bulletLine("最想保护的点是什么", getFieldValue("protectPoint")),
+        "",
+        "## 4. 技术方案",
+        "",
+        bulletLine("整体方案/基本思路", getFieldValue("overallPlan")),
+        bulletLine("系统由哪些模块组成", getFieldValue("modules")),
+        bulletLine("每个模块分别做什么", getFieldValue("moduleFunctions")),
+        bulletLine("核心流程步骤", getFieldValue("flowSteps")),
+        bulletLine("关键参数、公式、约束关系、判定条件", getFieldValue("equations")),
+        bulletLine("输入是什么", getFieldValue("inputData")),
+        bulletLine("输出是什么", getFieldValue("outputData")),
+        bulletLine("中间状态或中间结果是什么", getFieldValue("intermediateState")),
+        "",
+        "## 5. 实施细节",
+        "",
+        bulletLine("关键硬件/软件/传感器/执行器", getFieldValue("hardware")),
+        bulletLine("是否有坐标系、标定关系、控制关系", getFieldValue("coordinateRelation")),
+        bulletLine("是否有优化目标、误差函数、损失函数、评分函数", getFieldValue("lossFunction")),
+        bulletLine("是否有模型、算法或规则", getFieldValue("algorithm")),
+        bulletLine("是否有边界条件、安全约束、异常处理", getFieldValue("constraints")),
+        bulletLine("是否有替代实现方案", getFieldValue("alternatives")),
+        "",
+        "## 6. 效果与优势",
+        "",
+        bulletLine("解决了什么技术问题", getFieldValue("technicalProblem")),
+        bulletLine("带来了哪些技术效果", getFieldValue("technicalEffects")),
+        bulletLine("相比现有方案提升在哪里", getFieldValue("improvement")),
+        bulletLine("降低了什么成本/误差/时延/人工参与", getFieldValue("costReduction")),
+        "",
+        "## 7. 实施例",
+        "",
+        bulletLine("实施例1", getFieldValue("example1")),
+        bulletLine("实施例2", getFieldValue("example2")),
+        bulletLine("实施例3", getFieldValue("example3")),
+        "",
+        "## 8. 附图信息",
+        "",
+        bulletLine("你认为需要哪些图", getFieldValue("neededFigures")),
+        bulletLine("如果没有想法，可让 agent 自动规划", getFieldValue("autoFigure")),
+        bulletLine("是否需要流程图", getFieldValue("needFlowChart")),
+        bulletLine("是否需要系统框图", getFieldValue("needSystemChart")),
+        bulletLine("是否需要时序图", getFieldValue("needSequenceChart")),
+        bulletLine("是否需要结构图/坐标关系图/误差模型图", getFieldValue("needStructureChart")),
+        "",
+        "## 9. 风险与限制",
+        "",
+        bulletLine("有没有不能公开的细节", getFieldValue("secretPart")),
+        bulletLine("有没有容易被绕开的点", getFieldValue("easyBypass")),
+        bulletLine("有没有暂时没有实测数据但必须写入的内容", getFieldValue("noDataYet")),
+        "",
+        "## 10. 输出要求",
+        "",
+        "- 希望输出内容：",
+        subBulletLines(outputContent),
+        bulletLine("希望输出风格", getFieldValue("outputStyle"))
+      ].join("\n");
+    }
+
+    function updatePreview() {
+      const markdown = buildMarkdown();
+      previewPane.textContent = markdown;
+      const missingCount = validateForm(false).length;
+      previewMeta.textContent = missingCount
+        ? `当前还有 ${missingCount} 个必填项未完成，保存时会提示。`
+        : "必填项已完成，可以直接保存。";
+      saveDraftToStorage();
+    }
+
+    function showStatus(message, type) {
+      statusBox.className = `status ${type}`;
+      statusBox.textContent = message;
+    }
+
+    function clearStatus() {
+      statusBox.className = "status";
+      statusBox.textContent = "";
+    }
+
+    async function saveMarkdown(mode = "save") {
+      const missing = validateForm(true);
+      if (missing.length) {
+        showStatus(`还有必填项未填写：${missing.join("、")}。请先补全再保存。`, "error");
+        return;
+      }
+
+      clearStatus();
+      const markdown = buildMarkdown();
+
+      if (mode === "download") {
+        downloadMarkdown(markdown, DEFAULT_FILENAME);
+        showStatus("已生成 Markdown 文件下载。", "success");
+        return;
+      }
+
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: DEFAULT_FILENAME,
+            types: [
+              {
+                description: "Markdown files",
+                accept: {
+                  "text/markdown": [".md"]
+                }
+              }
+            ]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(markdown);
+          await writable.close();
+          showStatus("已成功保存到本地 Markdown 文件。", "success");
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") {
+            showStatus("已取消保存。", "error");
+            return;
+          }
+        }
+      }
+
+      downloadMarkdown(markdown, DEFAULT_FILENAME);
+      showStatus("当前浏览器不支持直接写文件，已改为下载 Markdown 文件。", "success");
+    }
+
+    function downloadMarkdown(content, filename) {
+      const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function copyMarkdown() {
+      const missing = validateForm(true);
+      if (missing.length) {
+        showStatus(`还有必填项未填写：${missing.join("、")}。请先补全再复制。`, "error");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(buildMarkdown());
+        showStatus("Markdown 已复制到剪贴板。", "success");
+      } catch (error) {
+        showStatus("复制失败，请改用保存或下载。", "error");
+      }
+    }
+
+    function resetForm() {
+      if (!window.confirm("确定要清空当前表单吗？本地草稿也会一起清空。")) {
+        return;
+      }
+      form.reset();
+      document.querySelectorAll('input[name="outputContent"]').forEach((el) => {
+        el.checked = false;
+      });
+      localStorage.removeItem(STORAGE_KEY);
+      requiredFields.forEach((id) => setFieldError(id, ""));
+      clearStatus();
+      updatePreview();
+      showStatus("表单已清空。", "success");
+    }
+
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("change", updatePreview);
+
+    requiredFields.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("blur", () => {
+        if (!el.value.trim()) {
+          setFieldError(id, "该必填项不能为空，请先填写。");
+        } else {
+          setFieldError(id, "");
+        }
+      });
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => saveMarkdown("save"));
+    document.getElementById("downloadBtn").addEventListener("click", () => saveMarkdown("download"));
+    document.getElementById("copyBtn").addEventListener("click", copyMarkdown);
+    document.getElementById("resetBtn").addEventListener("click", resetForm);
+
+    loadDraftFromStorage();
+    updatePreview();
+  </script>
+
+
+</body></html>

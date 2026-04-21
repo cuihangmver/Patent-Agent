@@ -1,0 +1,21 @@
+{
+  "name": "patent-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "mcp:write-config": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/write-local-mcp-config.ps1",
+    "mcp:start:mermaid": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/run-mermaid-mcp.ps1",
+    "mcp:start:plantuml": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/run-plantuml-mcp.ps1",
+    "render:case:mermaid": "node ./scripts/render-case-mermaid-diagrams.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "mcp-mermaid": "^0.4.1",
+    "plantuml-mcp-server": "^0.2.4"
+  }
+}

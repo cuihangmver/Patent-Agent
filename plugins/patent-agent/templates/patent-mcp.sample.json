@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "cnipa-prior-art": {
+      "transport": "stdio",
+      "command": "[TODO: cnipa-mcp-server-command]",
+      "args": []
+    },
+    "scholar-search": {
+      "transport": "stdio",
+      "command": "[TODO: scholar-mcp-server-command]",
+      "args": []
+    },
+    "docx-export": {
+      "transport": "stdio",
+      "command": "[TODO: docx-export-mcp-server-command]",
+      "args": []
+    },
+    "diagram-export": {
+      "transport": "stdio",
+      "command": "[TODO: diagram-export-mcp-server-command]",
+      "args": []
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "patent-agent",
+  "primary_mode": "cn-patent-drafting",
+  "entry_template": "./templates/patent-intake-template.md",
+  "system_prompt": "./prompts/patent-agent-system-prompt.md",
+  "workflow": "./workflows/cn-patent-workflow.md",
+  "support_skills": [
+    "patent-intake",
+    "cn-patent-drafting",
+    "patent-claims-review",
+    "patent-figure-planning"
+  ],
+  "mcp_guidance": "./references/recommended-mcps.md",
+  "mcp_sample": "./templates/patent-mcp.sample.json",
+  "project_scaffold_script": "./scripts/new-patent-case.ps1"
+}

@@ -1,0 +1,24 @@
+﻿{
+    "mcpServers":  {
+                       "mermaid":  {
+                                       "args":  [
+                                                    "-NoProfile",
+                                                    "-ExecutionPolicy",
+                                                    "Bypass",
+                                                    "-File",
+                                                    "C:\\Users\\DELL\\Desktop\\专利agent\\专利Agent模板案例\\plugins\\patent-agent\\scripts\\run-mermaid-mcp.ps1"
+                                                ],
+                                       "command":  "powershell"
+                                   },
+                       "plantuml":  {
+                                        "args":  [
+                                                     "-NoProfile",
+                                                     "-ExecutionPolicy",
+                                                     "Bypass",
+                                                     "-File",
+                                                     "C:\\Users\\DELL\\Desktop\\专利agent\\专利Agent模板案例\\plugins\\patent-agent\\scripts\\run-plantuml-mcp.ps1"
+                                                 ],
+                                        "command":  "powershell"
+                                    }
+                   }
+}

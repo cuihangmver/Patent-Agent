@@ -1,0 +1,20 @@
+{
+  "name": "local-workspace-marketplace",
+  "interface": {
+    "displayName": "Local Workspace Plugins"
+  },
+  "plugins": [
+    {
+      "name": "patent-agent",
+      "source": {
+        "source": "local",
+        "path": "./plugins/patent-agent"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
